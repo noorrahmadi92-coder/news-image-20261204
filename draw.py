@@ -75,8 +75,8 @@ REGION_COUNT = 10
 HEROES = [
     (1, "NORTH AMERICA", "OFFICIAL",
      "US LOSES 6,000 JOBS",
-     "Payrolls fell 6,000 in Nov (forecast +90,000); jobless 4.0%. "
-     "Sep-Oct revised down 78,000.",
+     "Payrolls -6,000 (forecast +90,000); jobless 4.0%. "
+     "Sep-Oct cut 78,000.",
      "Weakest jobs report - the Fed and markets were waiting on it.",
      "BLS / Reuters"),
     (2, "SOUTH ASIA", "OFFICIAL",
@@ -101,14 +101,14 @@ GRID = [
     (5, "EUROPE", "CONFIRMED",
      "ITALY STRIKES",
      "Trains and flights halted; 23+ Milan flights axed, 70,000 hit.",
-     "AirHelp"),
+     "AirHelp/ENAC"),
     (6, "RUSSIA-UKRAINE", "CONFIRMED",
      "KYIV MOURNS",
      "Day of mourning; toll 14 dead, 88 hurt from 2-3 Dec strikes.",
      "BBC"),
     (7, "RUSSIA-UKRAINE", "OFFICIAL",
      "SAROV BLAST",
-     "Sarov blast revealed; 5 dead. No radiation risk.",
+     "Sarov blast (3 Dec) revealed; 5 dead. No radiation risk.",
      "Reuters"),
     (8, "SOUTHEAST ASIA", "CONFIRMED",
      "PAPUA RIOTS",
@@ -119,7 +119,7 @@ GRID = [
      "Sydney 39°C, west above 40°C; total fire ban in Greater Sydney.",
      "Reuters"),
     (10, "LATIN AMERICA", "CONFIRMED",
-     "GONZALEZ BACK",
+     "GONZÁLEZ BACK",
      "Opposition leader lands in Caracas after two years in exile.",
      "AP"),
     (11, "MIDDLE EAST", "CLAIM",
@@ -170,7 +170,7 @@ NUMBERS = [
 ]
 
 TIMELINE = [
-    ("01:15", "Gonzalez lands"),
+    ("01:15", "González lands"),
     ("04:30", "RBI hikes"),
     ("05:43", "Papua toll"),
     ("06:01", "Sarov revealed"),
@@ -296,6 +296,8 @@ def main():
         for line in wl:
             d.text((x + 10, y), line, font=why_f, fill=MUTED)
             y += 17
+        if y > hero_y + hero_h - 4:
+            raise SystemExit(f"OVERFLOW hero {num}: text ends y={y} > card bottom {hero_y + hero_h}")
 
     # ---------- grid: 4 cols x 3 rows; row 3 = 2 cards + map panel ----------
     grid_y0, grid_h, grid_gap = 296, 108, 8
@@ -357,7 +359,7 @@ def main():
     # ---------- ALSO ON ----------
     ao_y = 644
     ao_head_f = font("DejaVuSans-Bold.ttf", 18)
-    d.text((M, ao_y), "ALSO ON - 4 DECEMBER", font=ao_head_f, fill=NAVY)
+    d.text((M, ao_y), "ALSO ON 4 DECEMBER", font=ao_head_f, fill=NAVY)
     d.line([M, ao_y + 22, W - M, ao_y + 22], fill=NAVY, width=2)
     ao_f = font("DejaVuSans.ttf", 15)
     ao_b = font("DejaVuSans-Bold.ttf", 15)
